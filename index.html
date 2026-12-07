@@ -25,44 +25,22 @@
   </style>
 <style id="magic-card-fix">
 .hero-art{min-height:250px;display:flex;align-items:center;justify-content:center;padding-right:0;position:relative}
-.hero-art .magic-card{display:block;position:relative;flex:0 0 150px;width:150px;height:auto;aspect-ratio:5/7;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer;transform:rotate(5deg);filter:drop-shadow(0 10px 18px #0009);-webkit-tap-highlight-color:transparent}
+.hero-art .magic-card{display:block;position:relative;flex:0 0 150px;width:150px;height:auto;aspect-ratio:5/7;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer;transform:rotate(5deg);filter:drop-shadow(0 10px 18px #0009);-webkit-tap-highlight-color:transparent;perspective:900px;transform-style:preserve-3d}
 .hero-art .magic-card:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-.hero-art .magic-card-image{display:block;width:100%;height:100%;max-width:100%;object-fit:fill;border-radius:7px}
+.hero-art .magic-card-image{display:block;width:100%;height:100%;max-width:100%;object-fit:fill;border-radius:7px;backface-visibility:hidden}
 .hero-art .magic-card.turning .magic-card-image{animation:magicCardTurn .56s cubic-bezier(.45,0,.55,1)}
 @keyframes magicCardTurn{0%{transform:rotateY(0)}49%{transform:rotateY(88deg) scale(.92)}51%{transform:rotateY(88deg) scale(.92)}100%{transform:rotateY(0)}}
 
-@media(max-width:800px){.hero-art{min-height:210px;padding-right:0}.hero-art .magic-card{flex-basis:125px;width:125px}}
-@media(max-width:560px){.hero-art{min-height:175px;padding-right:0}.hero-art .magic-card{flex-basis:105px;width:105px}}
+@media(max-width:800px){.hero-art{min-height:210px;padding-right:0}.hero-art .magic-card{flex-basis:125px;width:125px;perspective:900px;transform-style:preserve-3d}}
+@media(max-width:560px){.hero-art{min-height:175px;padding-right:0}.hero-art .magic-card{flex-basis:105px;width:105px;perspective:900px;transform-style:preserve-3d}}
 @media(prefers-reduced-motion:reduce){.hero-art .magic-card.turning .magic-card-image{animation-duration:.01ms}}
-</style>
-<style id="one-time-trick-style">
-.tour-section{background:linear-gradient(180deg,#17131a,#100d12);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tour-panel{padding:clamp(20px,4vw,36px);border:1px solid #d8b97545;border-radius:18px;background:linear-gradient(145deg,#211821,#171219)}
-.tour-prompt{margin:0;color:#d9d0dc;text-align:center;font-size:.95rem}
-.tour-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;max-width:870px;margin:26px auto 0}
-.tour-grid[hidden]{display:none}
-.tour-choice{display:block;width:100%;aspect-ratio:5/7;padding:0;overflow:hidden;border:1px solid #d7cdb9;border-radius:6px;background:#fff;cursor:pointer;box-shadow:0 6px 12px #0005;transition:transform .18s,border-color .18s}
-.tour-choice:hover,.tour-choice:focus-visible{transform:translateY(-4px) scale(1.04);border-color:var(--gold);outline:none}
-.tour-choice img{display:block;width:100%;height:100%;object-fit:fill}
-.tour-message{max-width:600px;margin:23px auto 0;padding:16px;border:1px solid #d8b9754a;border-radius:12px;background:#100d12;color:var(--pale);text-align:center;line-height:1.55}
-.tour-home{display:flex;width:max-content;margin:18px auto 0}
-@media(max-width:800px){.tour-grid{gap:6px}}
-@media(max-width:560px){.tour-panel{padding:16px 12px}.tour-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:20px}.tour-choice{border-radius:4px}}
-.tour-reveal[hidden]{display:none}
-.tour-reveal{display:grid;justify-items:center;gap:12px;margin:24px auto 0}
-.tour-reveal-card{display:block;width:150px;aspect-ratio:5/7;padding:0;overflow:hidden;border:1px solid #e8dfcc;border-radius:8px;background:#fff;box-shadow:0 16px 36px #0008;cursor:default}
-.tour-reveal-card img{display:block;width:100%;height:100%;object-fit:fill}
-.tour-reveal-card.turning img,.tour-choice.turning img{animation:magicCardTurn .56s cubic-bezier(.45,0,.55,1)}
-.tour-reveal-caption{margin:0;color:var(--gold);font:1.2rem var(--serif);letter-spacing:.04em}
-.tour-choice[hidden]{display:none}
-@media(max-width:560px){.tour-reveal-card{width:128px}}
 </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#accueil" aria-label="Asdrick, accueil"><span class="brand-mark">A</span><span class="brand-name">ASDRICK<small>Magicien close-up</small></span></a>
-      <nav class="nav-links" aria-label="Navigation principale"><a href="#magie">La magie close-up</a><a href="#prestations">Prestations</a><a href="#tour">Tour de magie</a><a href="#contact" class="nav-cta">Me contacter</a></nav>
+      <nav class="nav-links" aria-label="Navigation principale"><a href="#magie">La magie close-up</a><a href="#prestations">Prestations</a><a href="#contact" class="nav-cta">Me contacter</a></nav>
     </div>
   </header>
   <main>
@@ -102,18 +80,6 @@
       <div class="wrap">
         <div class="section-head"><div class="eyebrow">Une prestation à votre image</div><h2>Un format simple, pensé avec vous.</h2><p>Chaque événement a son propre tempo. L’animation peut s’organiser autour de plusieurs moments de votre journée ou soirée.</p></div>
         <div class="format-grid"><article class="format"><span class="format-number">01</span><h3>Accueil & cocktail</h3><p>Asdrick va à la rencontre des invités et lance l’ambiance avec des tours courts, visuels et participatifs.</p></article><article class="format"><span class="format-number">02</span><h3>De table en table</h3><p>La magie vient jusqu’aux convives, par petits groupes, pendant le repas ou les temps calmes de la réception.</p></article><article class="format"><span class="format-number">03</span><h3>Moment personnalisé</h3><p>Vous pouvez évoquer une surprise ou un temps fort à préparer ensemble lors de la prise de contact.</p></article></div>
-      </div>
-    </section>
-        <section class="tour-section" id="tour">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">À vous de jouer</div><h2>Choisissez une carte.</h2><p>Choisissez l’un des 54 dos. Mémorisez votre choix, puis retournez à l’accueil pour découvrir la carte.</p></div>
-        <div class="tour-panel">
-          <p class="tour-prompt" id="tourPrompt">Choisissez une carte parmi les 54. Rejouez autant que vous le souhaitez.</p>
-          <div class="tour-grid" id="tourGrid" role="group" aria-label="Choisir une carte parmi 54 cartes face cachée"></div>
-          <div class="tour-reveal" id="tourReveal" hidden><button class="tour-reveal-card" id="tourRevealCard" type="button" aria-label="Dame de cœur révélée"><img id="tourRevealImage" src="" alt="Dame de cœur"></button><p class="tour-reveal-caption">Dame de cœur</p></div>
-          <p class="tour-message" id="tourMessage" role="status" aria-live="polite" hidden></p>
-          <a class="btn btn-gold tour-home" id="tourHome" href="#accueil" hidden>Retourner à l’accueil</a>
-        </div>
       </div>
     </section>`r
     <section class="contact" id="contact">
@@ -155,57 +121,24 @@
     const magicCardImage=document.getElementById('magicCardImage');
     const backImage=magicCardImage.src;
     const frontImage=magicCardImage.dataset.front;
-        const tourGrid=document.getElementById('tourGrid');
-    const tourPrompt=document.getElementById('tourPrompt');
-    const tourMessage=document.getElementById('tourMessage');
-    const tourHome=document.getElementById('tourHome');
-    const tourReveal=document.getElementById('tourReveal');
-    const tourRevealImage=document.getElementById('tourRevealImage');
-    let tourPending=false;
-    function renderTour(){
-      if(!tourGrid)return;
-      tourGrid.replaceChildren();
-      if(!tourPending){
-        tourGrid.hidden=false;tourReveal.hidden=true;tourMessage.hidden=true;tourHome.hidden=true;
-        tourPrompt.textContent='Choisissez l’une des 54 cartes face cachée et mémorisez-la.';
-        for(let i=1;i<=54;i++){
-          const choice=document.createElement('button');choice.type='button';choice.className='tour-choice';choice.setAttribute('aria-label',`Choisir la carte face cachée ${i} sur 54`);
-          const image=document.createElement('img');image.src=backImage;image.alt='';image.draggable=false;choice.appendChild(image);tourGrid.appendChild(choice);
-        }
-      }else{
-        tourGrid.hidden=true;tourMessage.hidden=false;tourReveal.hidden=false;tourHome.hidden=false;
-        tourPrompt.textContent='Votre carte est révélée.';
-        tourRevealImage.src=frontImage;tourRevealImage.alt='Dame de cœur';
-        tourMessage.textContent='Mémorisez bien votre carte : c’est la Dame de cœur. Retournez à l’accueil et touchez la carte pour la révéler.';
-      }
-    }
-    tourGrid.addEventListener('click',function(event){
-      if(tourPending)return;
-      const chosen=event.target.closest('.tour-choice');if(!chosen)return;
-      tourPending=true;resetMagicCard();
-      tourGrid.querySelectorAll('.tour-choice').forEach(function(card){if(card!==chosen)card.hidden=true;else card.classList.add('turning')});
-      const chosenImage=chosen.querySelector('img');
-      setTimeout(function(){chosenImage.src=frontImage;chosenImage.alt='Dame de cœur';},280);
-      setTimeout(renderTour,620);
-    });
-    renderTour();
+    
     let cardRevealed=false;
+    let cardIsFlipping=false;
     function updateMagicCardFace(){
       magicCardImage.src=cardRevealed?frontImage:backImage;
       magicCardImage.alt=cardRevealed?'Dame de cœur':'Dos bleu de carte Bicycle';
       magicCard.setAttribute('aria-pressed',String(cardRevealed));
       magicCard.setAttribute('aria-label',cardRevealed?'Dame de cœur révélée. Toucher pour retourner la carte':'Retourner la carte pour révéler la Dame de cœur');
     }
-    function resetMagicCard(){
-      cardRevealed=false;magicCard.classList.remove('turning');updateMagicCardFace();
-    }
     function flipMagicCard(){
-      cardRevealed=!cardRevealed;
-      updateMagicCardFace();
+      if(cardIsFlipping)return;
+      cardIsFlipping=true;
+      const nextFace=!cardRevealed;
       magicCard.classList.remove('turning');void magicCard.offsetWidth;magicCard.classList.add('turning');
-      setTimeout(function(){magicCard.classList.remove('turning');},560);
-      if(cardRevealed&&tourPending){tourPending=false;renderTour();}
+      setTimeout(function(){cardRevealed=nextFace;updateMagicCardFace();},280);
+      setTimeout(function(){magicCard.classList.remove('turning');cardIsFlipping=false;},560);
     }
+    updateMagicCardFace();
     magicCard.addEventListener('click',flipMagicCard);
     const quoteForm=document.getElementById('quoteForm');
     const formStatus=document.getElementById('formStatus');
